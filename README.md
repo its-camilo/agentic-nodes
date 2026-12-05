@@ -6,7 +6,7 @@
 
 - **Natural Language Input** — Describe what you need to procure and where you are located; the system handles the rest.
 - **Multi-Phase Simulation** — Watch the pipeline progress through world generation, supplier discovery, route planning, negotiation, and execution planning.
-- **Live Map Visualization** — An interactive world map shows evaluated routes, supplier locations, ports, and buyer position as the simulation runs.
+- **Live Globe Visualization** — An interactive 3D globe shows evaluated routes, supplier locations, ports, and buyer position as the simulation runs.
 - **Supplier Trust Scoring** — Each supplier is evaluated with a trust score, rationale, certifications, and compliance flags.
 - **Route Risk Analysis** — Shipping routes are scored by transit time, risk level, and port conditions.
 - **Negotiation Dashboard** — View negotiated terms including unit price, quantity, subtotals, lead times, and total cost estimates.
@@ -20,7 +20,7 @@
 | **Framework** | [React 18](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) |
 | **Build Tool** | [Vite](https://vitejs.dev/) |
 | **Styling** | [Tailwind CSS](https://tailwindcss.com/) + [shadcn/ui](https://ui.shadcn.com/) |
-| **Maps** | [React Simple Maps](https://www.react-simple-maps.io/) · [React Leaflet](https://react-leaflet.js.org/) |
+| **Maps** | [react-globe.gl](https://github.com/vasturiano/react-globe.gl) (3D globe) |
 | **Charts** | [Recharts](https://recharts.org/) |
 | **State / Data** | [TanStack React Query](https://tanstack.com/query) · [React Hook Form](https://react-hook-form.com/) + [Zod](https://zod.dev/) |
 | **Routing** | [React Router v6](https://reactrouter.com/) |
@@ -37,12 +37,12 @@ User ──▶ IntentInput (natural language + location + disruptions toggle)
               │  SSE /events ◀──────────────────────────┘
               │   (phase updates + evaluated routes)
               ▼
-         LoadingView (live world map + phase progress)
+         LoadingView (live globe + phase progress)
               │
               ▼
          ResultsDashboard
            ├── Supplier Cards + Trust Logic
-           ├── Interactive Map (routes, ports, suppliers)
+           ├── Interactive Globe (routes, ports, suppliers)
            └── Negotiation Terms + Execution Plan
 ```
 
@@ -71,7 +71,7 @@ npm install
 npm run dev
 ```
 
-The app will be available at `http://localhost:5173` by default.
+The app will be available at `http://localhost:8080` by default (port set in `vite.config.ts`).
 
 ### Environment Variables
 
@@ -103,8 +103,7 @@ src/
 │   ├── IntentInput.tsx          # Procurement request form
 │   ├── LoadingView.tsx          # Simulation progress + live map
 │   ├── ResultsDashboard.tsx     # Final results layout
-│   ├── WorldMap.tsx             # Interactive Leaflet map
-│   ├── RouteMap.tsx             # Route visualization
+│   ├── WorldMap.tsx             # Interactive 3D globe (react-globe.gl)
 │   ├── SupplierCard.tsx         # Supplier info card
 │   ├── NegotiationTerms.tsx     # Negotiation terms table
 │   ├── SummaryDisplay.tsx       # AI-generated summary
